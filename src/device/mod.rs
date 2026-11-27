@@ -1,3 +1,11 @@
+//! A device family as its driver declares it, the BLE vocabulary it is spoken
+//! to in, and what a particular connected device then reports.
+//!
+//! Declared and measured are kept apart by construction: the [`Nominal`]
+//! figures are a `const` and exist only to offer a choice before a device is
+//! there, while [`Limits`] come from the device and are the only thing a dose
+//! may be checked against.
+
 mod ble;
 mod driver;
 mod info;

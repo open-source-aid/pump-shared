@@ -1,3 +1,12 @@
+//! The static half of a driver: everything it will ever ask of a host,
+//! readable as a `const` before any of its code runs.
+//!
+//! [`DriverInfo`] is exhaustive by rule — every characteristic the engine may
+//! touch, every storage slot and class, every command compiled in — so a host
+//! can prepare permissions and discovery up front and reject whatever was not
+//! declared. The only part that runs during a scan is [`Driver::matches`],
+//! and it answers with a [`DriverMatch`], not a connection.
+
 use alloc::boxed::Box;
 
 use crate::Engine;

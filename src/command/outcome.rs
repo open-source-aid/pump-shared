@@ -1,3 +1,11 @@
+//! How a command ended, in the one term that tells a host what it may do next.
+//!
+//! [`Refusal`] means nothing was sent to the device; [`Failure`] that what was
+//! sent is known not to have taken effect; [`Outcome::Unknown`] that it may
+//! have. Only the first two are safe to resubmit, and [`Approximation`]
+//! carries both the requested and the achieved amount because what the device
+//! did, not what was asked, is what the host must record.
+
 use core::fmt;
 use core::time::Duration;
 

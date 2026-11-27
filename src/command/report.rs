@@ -1,3 +1,9 @@
+//! What a completed command has to say, beyond having completed.
+//!
+//! [`Report::History`] carries the page and the newest sequence the pump holds
+//! as separate fields: a bounded read returns the newest window and may stop
+//! short of `after`, and comparing the two is how a host knows to read again.
+
 use alloc::vec::Vec;
 
 use crate::{BasalProfile, HistoryEntry, InsulinAmount, PumpStatus, PumpTime, Sequence};

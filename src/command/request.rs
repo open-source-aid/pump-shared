@@ -1,3 +1,9 @@
+//! Commands: device operations, never therapy decisions.
+//!
+//! Nothing here chooses a dose. [`Command::delivers_insulin`] and
+//! [`Command::is_stop_path`] only classify one, so that a host and the
+//! therapy machine can gate delivery while leaving every stop path open.
+
 use core::time::Duration;
 
 use crate::KeyRef;

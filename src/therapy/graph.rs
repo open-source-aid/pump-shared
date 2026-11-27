@@ -1,3 +1,12 @@
+//! The therapy machine's transition graph, derived by exercising the machine
+//! rather than written down beside it.
+//!
+//! [`Graph::explore`] applies every sample transition to every sample state
+//! and records what the machine accepted, so an edge exists only where the
+//! code allows one and the generated diagrams in `.docs` cannot drift from it.
+//! Behind the `graph` feature: this is documentation machinery, not part of
+//! the contract.
+
 use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::string::String;
 use alloc::vec::Vec;

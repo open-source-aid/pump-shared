@@ -1,3 +1,12 @@
+//! What a connected device accepts: a tiered grid per quantity, and the verbs
+//! that gate or round a value against it.
+//!
+//! A [`Bounds`] is only ever filled in from a device. Its tiers are the
+//! device's own step changes, read as "the last tier at or below this value",
+//! and a zero step allows nothing rather than everything. [`Bounds::allows`]
+//! is the check a dose passes before it is sent; the nominal grid has no such
+//! verb on purpose.
+
 use alloc::vec;
 use alloc::vec::Vec;
 use core::time::Duration;

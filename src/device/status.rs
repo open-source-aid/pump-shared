@@ -1,3 +1,11 @@
+//! The pump's current reading: therapy state, battery, reservoir, clock and
+//! standing alarms, each absent when the device did not say.
+//!
+//! A pump keeps local time with no zone, so [`PumpTime`] is seconds on the
+//! device's own clock and becomes an instant only against the UTC offset the
+//! host configured. [`PumpTime::drift`] is how far that clock has wandered,
+//! which a host has to know before it trusts a pump timestamp.
+
 use core::time::Duration;
 
 use alloc::vec::Vec;

@@ -1,3 +1,12 @@
+//! The device's own log, normalised: one entry per record, with the bytes it
+//! was decoded from kept beside the decoded event.
+//!
+//! History is what the pump did, not what the host asked for, which is what
+//! makes it the reconciliation path after an [`Outcome::Unknown`](crate::Outcome).
+//! Each entry keeps the device's [`Sequence`] so a host can
+//! resume where it stopped, and its raw bytes so a record this model can only
+//! approximate today can still be re-read later.
+
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;

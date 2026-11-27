@@ -1,3 +1,10 @@
+//! What a device turns out to be once connected: its identity, the limits and
+//! capabilities read from it, and how far the engine has got with pairing.
+//!
+//! A [`DeviceInfo`] cannot exist before a connect, which is the whole reason
+//! [`DriverInfo::nominal`](crate::DriverInfo) exists for the screens drawn
+//! before one.
+
 use alloc::string::String;
 use alloc::vec::Vec;
 use core::fmt;

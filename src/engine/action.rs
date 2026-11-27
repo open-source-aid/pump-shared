@@ -1,3 +1,12 @@
+//! The effects an engine asks a host to perform, and the answers it accepts
+//! back.
+//!
+//! Both enums are deliberately exhaustive: adding a variant is a breaking
+//! change, so a host can never silently fail to implement an effect a driver
+//! relies on. Key material travels as [`Secret`]; the one piece of key
+//! material that comes back as plain bytes is a public key, which is meant to
+//! go on the wire.
+
 use alloc::vec::Vec;
 
 use crate::OpId;

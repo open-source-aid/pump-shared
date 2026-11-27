@@ -1,3 +1,6 @@
+//! Regenerates the therapy diagrams under `.docs` from the machine itself
+//! (`cargo xtask graphs`), so a committed diagram is never hand-drawn.
+
 use std::path::Path;
 use std::process::ExitCode;
 use std::{env, fs, io};

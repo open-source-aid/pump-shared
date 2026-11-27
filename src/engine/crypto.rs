@@ -1,3 +1,11 @@
+//! Secret bytes that cannot reach a log, and the names by which a host's own
+//! keys are referred to.
+//!
+//! [`Secret`] zeroises on drop and prints only its length, so holding key
+//! material cannot leak it through a `Debug` or a log line. A [`KeyRef`] is a
+//! name and not a key: the private half stays in the platform keystore, and
+//! the engine can only ask the host to use it.
+
 use alloc::string::String;
 use alloc::vec::Vec;
 use core::fmt;

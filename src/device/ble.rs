@@ -1,3 +1,11 @@
+//! The BLE vocabulary an engine asks in: the operations it wants performed,
+//! the results it accepts back, and the notifications pushed the other way.
+//!
+//! This is a request vocabulary, not a transport. Nothing here implies a
+//! queue, a retry or a reconnection policy — a host reports a
+//! [`BleResult::Timeout`] or a [`BleResult::Disconnected`], and the engine is
+//! what decides what that means.
+
 use alloc::vec::Vec;
 use core::fmt;
 

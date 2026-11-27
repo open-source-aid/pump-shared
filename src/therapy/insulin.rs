@@ -1,3 +1,12 @@
+//! Integer quantities in device units, and the [`Quantity`] trait that lets
+//! one tier grid work over all of them.
+//!
+//! Whether a temp basal is a percent or an absolute rate is a property of the
+//! pump, so both are carried and [`TempBasalRate::absolute`] resolves one
+//! against the scheduled rate. [`Percent::NEUTRAL`] is 100%, the value that
+//! means "no temp basal" — which is why a neutral temp basal counts as a stop
+//! path rather than as delivery.
+
 use core::fmt;
 use core::time::Duration;
 

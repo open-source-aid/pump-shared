@@ -1,3 +1,12 @@
+//! The [`Engine`] trait a host drives, the identifiers it hands back, and the
+//! events it emits.
+//!
+//! Time only ever arrives from outside, in two unrelated forms: [`Timestamp`]
+//! is a monotonic millisecond count, used for nothing but scheduling the next
+//! timeout, and [`UtcTime`] is wall clock, used for stamping records. An
+//! engine reads neither itself. Every accepted [`Engine::submit`] ends in
+//! exactly one [`Event::Finished`].
+
 use alloc::boxed::Box;
 use alloc::string::String;
 use core::fmt;

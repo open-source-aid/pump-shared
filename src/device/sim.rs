@@ -1,3 +1,10 @@
+//! The device side of a [`BleOp`]: what an in-process simulator answers, so a
+//! driver can be exercised end to end without hardware.
+//!
+//! A simulator stands in for the device, never for the engine — it answers
+//! operations and may push notifications, and nothing a driver does may depend
+//! on one existing. Behind the `sim` feature.
+
 use crate::{BleOp, BleResult, KeyRef, Notification, Timestamp};
 
 pub trait SimDevice {

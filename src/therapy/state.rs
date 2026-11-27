@@ -1,3 +1,13 @@
+//! What the pump is doing — mode, basal, bolus, extended bolus — as four
+//! regions that move independently, and the transitions allowed between them.
+//!
+//! A transition that cannot happen is refused rather than forced, because an
+//! invalid one is a driver bug and not a state to land in. `Unknown` is a real
+//! value, not a missing one: after a lost link an in-flight bolus becomes
+//! [`Bolus::Unknown`] until the device is observed again.
+//! [`TherapyState::guard`] is the gate every delivering command passes, and
+//! every stop path skips.
+
 use alloc::boxed::Box;
 use core::fmt;
 use core::time::Duration;

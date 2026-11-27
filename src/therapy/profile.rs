@@ -1,3 +1,11 @@
+//! The 24-hour basal schedule: segments counted from midnight, and the rate
+//! in force at a time of day.
+//!
+//! [`BasalProfile::new`] is the only way to build one, so a profile that
+//! exists starts at midnight, increases strictly and stays inside the day.
+//! [`BasalProfile::rate_at`] therefore never has to defend itself, and wraps
+//! any offset into the day.
+
 use alloc::vec::Vec;
 use core::fmt;
 use core::time::Duration;
