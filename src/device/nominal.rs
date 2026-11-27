@@ -83,7 +83,7 @@ pub fn grid<T: Quantity>(min: T, max: T, tiers: &[Tier<T>]) -> Vec<T> {
 /// The same `min`/`max`/`tiers` shape as [`Bounds`](crate::Bounds), so a host
 /// reads one tier table, but `'static` rather than owned (a driver declares
 /// it in a `const`) and without the verbs that decide a dose. See the
-/// [module docs](self) for why those are missing.
+/// docs on [`Nominal`] for why those are missing.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct NominalBounds<T: 'static> {
     /// The smallest value any model of the family can be set to.
@@ -158,7 +158,7 @@ pub struct NominalCapabilities {
 /// Hangs on [`DriverInfo::nominal`](crate::DriverInfo) for the family, and
 /// may be overridden per model by
 /// [`Variant::nominal`](crate::Variant) when models differ — a bigger
-/// reservoir, a lower bolus ceiling. [`DriverInfo::nominal_for`] picks the
+/// reservoir, a lower bolus ceiling. [`DriverInfo::nominal_for`](crate::DriverInfo::nominal_for) picks the
 /// right one, and a host that has only matched an advertisement already has
 /// the [`Variant`](crate::Variant) to pass it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
