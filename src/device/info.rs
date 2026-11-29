@@ -1,4 +1,5 @@
 use alloc::string::String;
+use alloc::vec::Vec;
 use core::fmt;
 
 use crate::{Capabilities, Limits};
@@ -53,6 +54,9 @@ pub struct DeviceInfo {
     pub variant: &'static str,
     pub limits: Limits,
     pub capabilities: Capabilities,
+    /// Per-service version strings (e.g. control, history), as the device
+    /// reports them, for a host to record which revision a device runs.
+    pub versions: Vec<(String, String)>,
 }
 
 #[cfg(test)]
