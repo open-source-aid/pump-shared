@@ -102,10 +102,28 @@ impl Limits {
                 .temp_basal_percent
                 .as_ref()
                 .is_some_and(|b| b.allows(p)),
-            TempBasalRate::Absolute(r) => self
-                .temp_basal_absolute
-                .as_ref()
-                .is_some_and(|b| b.allows(r)),
+            TempBasalRate::Absolute(r) => {
+                self.temp_basal_absolute.as_ref().is_some_and(|b| b.allows(r))
+                    // An absolute temp basal is delivered as an extended bolus of
+                    // rate x duration (rate 0 is a native suspend), so a non-zero
+                    // rate is deliverable only when that bolus is: this rules out
+                    // rates too low to make the minimum bolus over the window and
+                    // keeps the published grid honest at the bottom. A driver with
+                    // no extended bolus does not emulate, so it is skipped there.
+                    && (r.milliunits_per_hour() == 0
+                        || self.extended_bolus_duration.is_none()
+                        || {
+                            let milli = u64::from(r.milliunits_per_hour())
+                                * duration.as_secs()
+                                / 3600;
+                            self.allows_extended_bolus(
+                                InsulinAmount::from_milliunits(
+                                    milli.min(u64::from(u32::MAX)) as u32,
+                                ),
+                                duration,
+                            )
+                        })
+            }
         };
         rate_ok && self.temp_basal_duration.allows(duration)
     }
@@ -242,6 +260,15 @@ mod tests {
             ..limits
         };
         assert!(with_absolute.allows_temp_basal(absolute, HALF_HOUR));
+        // Once an extended bolus backs the absolute rate, a rate too low to make
+        // the minimum bolus over the window is not deliverable, so not allowed —
+        // even though it sits inside the rate bound.
+        let emulated = Limits {
+            extended_bolus_duration: Some(with_absolute.temp_basal_duration.clone()),
+            ..with_absolute
+        };
+        assert!(emulated.allows_temp_basal(absolute, HALF_HOUR));
+        assert!(!emulated.allows_temp_basal(TempBasalRate::Absolute(rate(70)), HALF_HOUR));
     }
 
     #[test]
