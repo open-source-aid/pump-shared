@@ -278,6 +278,11 @@ mod tests {
         // A rate off the bolus-step grid but above the floor stays allowed: the
         // emulation rounds the amount, it is not snapped to the bolus step.
         assert!(emulated.allows_temp_basal(TempBasalRate::Absolute(rate(210)), HALF_HOUR));
+        // The grid is contiguous above the floor; 0.23 U/h (amount 0.115 U) is
+        // allowed like its neighbours, so a gap seen there is not this rule's.
+        for milli in [200, 210, 220, 230, 240] {
+            assert!(emulated.allows_temp_basal(TempBasalRate::Absolute(rate(milli)), HALF_HOUR));
+        }
         assert!(!emulated.allows_temp_basal(TempBasalRate::Absolute(rate(70)), HALF_HOUR));
     }
 
