@@ -113,15 +113,22 @@ impl Limits {
                     && (r.milliunits_per_hour() == 0
                         || self.extended_bolus_duration.is_none()
                         || {
-                            let milli = u64::from(r.milliunits_per_hour())
+                            // The rate is delivered as an extended bolus of
+                            // rate x duration, rounded to the wire's 0.01 U and
+                            // accepted within 5% - not snapped to the bolus step -
+                            // so the gate is the amount falling in the bolus range
+                            // (above the minimum), with the window allowed. Grid
+                            // rates are 0.01 U/h multiples, for which this matches
+                            // what the driver actually delivers.
+                            let amount = u64::from(r.milliunits_per_hour())
                                 * duration.as_secs()
                                 / 3600;
-                            self.allows_extended_bolus(
-                                InsulinAmount::from_milliunits(
-                                    milli.min(u64::from(u32::MAX)) as u32,
-                                ),
-                                duration,
-                            )
+                            amount >= u64::from(self.bolus.min.milliunits())
+                                && amount <= u64::from(self.bolus.max.milliunits())
+                                && self
+                                    .extended_bolus_duration
+                                    .as_ref()
+                                    .is_some_and(|b| b.allows(duration))
                         })
             }
         };
@@ -268,6 +275,9 @@ mod tests {
             ..with_absolute
         };
         assert!(emulated.allows_temp_basal(absolute, HALF_HOUR));
+        // A rate off the bolus-step grid but above the floor stays allowed: the
+        // emulation rounds the amount, it is not snapped to the bolus step.
+        assert!(emulated.allows_temp_basal(TempBasalRate::Absolute(rate(210)), HALF_HOUR));
         assert!(!emulated.allows_temp_basal(TempBasalRate::Absolute(rate(70)), HALF_HOUR));
     }
 
