@@ -78,6 +78,11 @@ pub enum HistoryEvent {
         duration: Duration,
         automatic: bool,
         in_progress: bool,
+        /// The driver synthesised this bolus to emulate another therapy
+        /// (an absolute temp basal delivered as an extended bolus), rather
+        /// than it being a bolus the user or loop commanded. A host can keep
+        /// it out of its own temp-basal accounting instead of guessing.
+        emulated: bool,
     },
     ExtendedBolusEnded {
         delivered: InsulinAmount,
