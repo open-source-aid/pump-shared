@@ -136,10 +136,31 @@ impl BleMatch {
     }
 }
 
+/// How the driver renders an absolute temp basal the host asks for.
+///
+/// The loop always speaks in absolute U/h ([`TempBasalRate::Absolute`]); this
+/// only picks how the pump carries it. Whichever is chosen, the driver reports
+/// the delivered rate back in absolute — it never surfaces a percentage, so a
+/// host never has to reconvert against a basal profile it holds a stale copy of.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash)]
+pub enum TempBasalStrategy {
+    /// Suppress scheduled basal with a native 0% TBR and re-add the insulin as
+    /// an extended bolus, so the delivered rate equals the requested absolute
+    /// rate regardless of the pump's own basal profile. The default.
+    #[default]
+    EmulateAbsolute,
+    /// Prefer the pump's native percentage TBR, converting the absolute rate
+    /// against the pump's own stored basal profile; fall back to
+    /// [`EmulateAbsolute`](Self::EmulateAbsolute) when the percentage the pump
+    /// can honour would miss the requested rate.
+    NativePercentPreferred,
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
 pub struct Config {
     pub address: Option<Address>,
     pub utc_offset_secs: i32,
+    pub temp_basal: TempBasalStrategy,
 }
 
 /// A driver's positive match on an advertisement: the variant it recognised, the driver's own id (so

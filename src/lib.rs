@@ -41,7 +41,7 @@ pub use device::{
     grid, Address, Advertisement, BleMatch, BleOp, BleResult, Bounds, Capabilities, Config,
     DeviceInfo, Driver, DriverInfo, DriverMatch, EngineState, Feature, GattChar, Kind, Limits,
     Nominal, NominalBounds, NominalCapabilities, NominalLimits, Notification, NotifyKind,
-    PumpStatus, PumpTime, Sequence, Tier, Uuid, Variant,
+    PumpStatus, PumpTime, Sequence, TempBasalStrategy, Tier, Uuid, Variant,
 };
 pub use engine::{
     Action, Class, CommandId, Completion, CompletionError, Engine, Event, KeyRef, OpId, Secret,
@@ -58,4 +58,4 @@ pub use therapy::{
 #[cfg(feature = "graph")]
 pub use therapy::{Edge, Graph, Requirement};
 
-pub const API_VERSION: u16 = 4;
+pub const API_VERSION: u16 = 5;

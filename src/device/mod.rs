@@ -18,7 +18,7 @@ mod status;
 pub use ble::{BleOp, BleResult, Notification, NotifyKind, Uuid};
 pub use driver::{
     Advertisement, BleMatch, Config, Driver, DriverInfo, DriverMatch, Feature, GattChar, Kind,
-    Variant,
+    TempBasalStrategy, Variant,
 };
 pub use info::{Address, DeviceInfo, EngineState, Sequence};
 pub use limits::{Bounds, Capabilities, Limits, Tier};
