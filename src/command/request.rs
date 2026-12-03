@@ -15,7 +15,7 @@ pub enum Command {
     Status,
     Pair {
         address: Address,
-        server_key: Option<KeyRef>,
+        host_key: Option<KeyRef>,
     },
     Unpair,
     Bolus {
@@ -161,7 +161,7 @@ mod tests {
             (
                 Command::Pair {
                     address: Address::new([0; 6]),
-                    server_key: None,
+                    host_key: None,
                 },
                 CommandKind::Pair,
             ),
